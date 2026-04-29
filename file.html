@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dazain.css">
+</head>
+<body>
+    <div class="card" id="magicCard">⚡click the button for magic</div>
+    <button onclick="changeMagic()">do magic</button>
+
+    <script>
+    function changeMagic() {
+      const card = document.getElementById("magicCard");
+
+      // Random colors
+      const colors = ["#ff6f61", "#6a5acd", "#20b2aa", "#ffb400", "#ff1493"];
+      const messages = [
+        "🌟 You are Awesome!",
+        "💡 Keep Learning JavaScript!",
+        "🚀 DOM makes Magic!",
+        "🔥 Creativity + Code = Magic",
+        "🎉 Keep Smiling!"
+      ];
+
+      // Pick random color and message
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+      // Apply changes using DOM
+      card.style.background = randomColor;
+      card.textContent = randomMessage;
+      card.style.transform = "rotateY(360deg)";
+      
+      // Reset transform after animation
+      setTimeout(() => {
+        card.style.transform = "rotateY(0deg)";
+      }, 500);
+    }
+  </script>
+
+
+    
+</body>
+</html>
